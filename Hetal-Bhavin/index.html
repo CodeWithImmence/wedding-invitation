@@ -666,6 +666,45 @@ html,body{background:#fff9f0!important;color:#482832!important}
 .mobile-offer-validity p{margin:12px 0 0;color:#66574f;font-size:13px;line-height:1.8}
 @media(max-width:600px){.mobile-offer-card{min-height:250px;margin-left:4px;margin-right:4px;padding:24px 14px}.mobile-offer-validity strong{font-size:13px}}
 
+
+/* Tu hi TU Mobiles: premium animated promotion */
+.mobile-offer-section{position:relative;isolation:isolate;overflow:hidden}
+.mobile-offer-section:before,.mobile-offer-section:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.55}
+.mobile-offer-section:before{width:290px;height:290px;top:5%;left:-130px;background:radial-gradient(circle,#e7c98d55 0%,#e7c98d00 72%);animation:mobileOfferOrb 9s ease-in-out infinite alternate}
+.mobile-offer-section:after{width:360px;height:360px;right:-170px;bottom:2%;background:radial-gradient(circle,#b9894b38 0%,#b9894b00 72%);animation:mobileOfferOrb 11s ease-in-out infinite alternate-reverse}
+.mobile-offer-section>.kicker{animation:mobileOfferFadeUp .8s ease both;letter-spacing:3px}
+.mobile-offer-section h2{position:relative;display:table;margin:12px auto 18px!important;text-shadow:0 2px 0 #fff8,0 0 18px #c59a5b35;animation:mobileOfferTitleIn 1s cubic-bezier(.2,.8,.2,1) both}
+.mobile-offer-section h2:after{content:"✦";display:inline-block;margin-left:12px;color:#b58a4d;font-size:.48em;vertical-align:top;animation:mobileOfferStar 2.4s ease-in-out infinite}
+.mobile-offer-section>.divider{animation:mobileOfferDivider 1.2s .2s ease both;transform-origin:center}
+.mobile-offer-section>.intro{animation:mobileOfferFadeUp .9s .25s ease both}
+.mobile-offer-card{animation:mobileOfferCardIn 1s .25s cubic-bezier(.2,.8,.2,1) both,mobileOfferCardFloat 5s 1.5s ease-in-out infinite;box-shadow:0 16px 42px #5a263018,0 0 0 1px #d9bd8755;transition:box-shadow .4s,transform .4s}
+.mobile-offer-card:after{content:"";position:absolute;inset:5px;border:1px solid #c7a56888;border-radius:7px;pointer-events:none;z-index:4}
+.mobile-offer-card:not(.revealed):hover{box-shadow:0 20px 52px #5a26302b,0 0 24px #c7a56855}
+.mobile-offer-foil{animation:mobileOfferFoilGlow 3.2s ease-in-out infinite;filter:drop-shadow(0 0 3px #fff5)}
+.mobile-offer-scratch-hint{animation:mobileOfferHintPulse 2s ease-in-out infinite}
+.mobile-offer-reveal{transition:opacity .65s ease,filter .65s ease,transform .65s ease;transform:scale(.96)}
+.mobile-offer-card.revealed .mobile-offer-reveal{transform:scale(1);animation:mobileOfferRevealPop .75s cubic-bezier(.2,.9,.25,1) both}
+.mobile-offer-card.revealed{animation:mobileOfferWinGlow 1.8s ease-in-out 2}
+.mobile-offer-card.revealed .mobile-offer-reveal h3{animation:mobileOfferPrizeShine 1.8s ease both}
+.mobile-offer-validity{position:relative;overflow:hidden;animation:mobileOfferFadeUp 1s .55s ease both;box-shadow:0 8px 24px #5a263010}
+.mobile-offer-validity:before{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,#fff9,transparent);transform:skewX(-18deg);animation:mobileOfferShimmer 5.5s 1.2s ease-in-out infinite;pointer-events:none}
+.mobile-offer-validity strong{position:relative}
+@keyframes mobileOfferFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mobileOfferTitleIn{0%{opacity:0;transform:translateY(18px) scale(.96);letter-spacing:5px}100%{opacity:1;transform:translateY(0) scale(1);letter-spacing:normal}}
+@keyframes mobileOfferStar{0%,100%{transform:rotate(0) scale(.9);opacity:.65}50%{transform:rotate(90deg) scale(1.2);opacity:1}}
+@keyframes mobileOfferDivider{from{opacity:0;transform:scaleX(.15)}to{opacity:1;transform:scaleX(1)}}
+@keyframes mobileOfferCardIn{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes mobileOfferCardFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes mobileOfferOrb{from{transform:translate3d(0,0,0) scale(.9)}to{transform:translate3d(35px,-20px,0) scale(1.12)}}
+@keyframes mobileOfferFoilGlow{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.08) saturate(1.12)}}
+@keyframes mobileOfferHintPulse{0%,100%{opacity:.72;letter-spacing:1.4px}50%{opacity:1;letter-spacing:1.9px}}
+@keyframes mobileOfferRevealPop{0%{transform:scale(.88);opacity:0}65%{transform:scale(1.04);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes mobileOfferWinGlow{0%,100%{box-shadow:0 16px 42px #5a263018,0 0 0 1px #d9bd8755}50%{box-shadow:0 18px 48px #b9894b55,0 0 28px #d8b87588}}
+@keyframes mobileOfferPrizeShine{0%{text-shadow:0 0 0 transparent}45%{text-shadow:0 0 20px #d0a75d,0 0 34px #d0a75d88}100%{text-shadow:0 2px 0 #fff8}}
+@keyframes mobileOfferShimmer{0%,55%{left:-70%}85%,100%{left:130%}}
+@media(max-width:600px){.mobile-offer-section:before{width:220px;height:220px}.mobile-offer-section:after{width:250px;height:250px}.mobile-offer-card{animation:mobileOfferCardIn 1s .25s cubic-bezier(.2,.8,.2,1) both,mobileOfferCardFloat 5s 1.5s ease-in-out infinite}}
+@media(prefers-reduced-motion:reduce){.mobile-offer-section:before,.mobile-offer-section:after,.mobile-offer-section>.kicker,.mobile-offer-section h2,.mobile-offer-section h2:after,.mobile-offer-section>.divider,.mobile-offer-section>.intro,.mobile-offer-card,.mobile-offer-foil,.mobile-offer-scratch-hint,.mobile-offer-card.revealed,.mobile-offer-card.revealed .mobile-offer-reveal,.mobile-offer-card.revealed .mobile-offer-reveal h3,.mobile-offer-validity,.mobile-offer-validity:before{animation:none!important;transition:none!important}}
+
 </style></head>
 <body>
 <section id="gate" aria-label="Wedding invitation entrance"><div class="ornament"></div><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i><div class="gate-copy"><div class="eyebrow">A ROYAL CELEBRATION OF LOVE</div><h1>Hetal &amp; Bhavin</h1><p>TOGETHER WITH THEIR FAMILIES<br>REQUEST THE PLEASURE OF YOUR COMPANY</p><button class="enter" id="enter" aria-label="Open wedding invitation"><span class="seal-content"><span class="seal-icon" aria-hidden="true">✉</span><span class="seal-label">OPEN<br>INVITATION</span></span></button><div class="eyebrow" style="margin-top:32px">31 · 12 · 2026 &nbsp; ✦ &nbsp; BHAVNAGAR</div></div></section>
