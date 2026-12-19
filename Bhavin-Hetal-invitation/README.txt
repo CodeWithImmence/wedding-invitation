@@ -1,24 +1,20 @@
-BHAVIN & HETAL WEDDING INVITATION
+BHAVIN & HETAL — FAMILY BLESSINGS ANIMATION UPDATE
 
-FILES
-- index.html: wedding invitation page
-- styles.css: existing burgundy, champagne-gold and ivory design, including the centered phone layout
-- script.js: animations, countdown, music controls and scratch-card interaction
-- Kabile-Tareef-Tu.mp3: wedding song
+This is an animation-only refinement to the existing responsive wedding invitation.
 
-RUN LOCALLY
-Keep all four files in the same folder and open index.html in a modern browser.
+Changes:
+- The “With Blessings Of” heading reveals with a cinematic rise and soft focus.
+- The gold divider draws across beneath the heading.
+- The ornamental symbols softly bloom into view.
+- The 24 family names enter with a staggered 3D lift.
+- Each name receives a subtle antique-gold light sweep and star sparkle.
+- The sequence replays when guests scroll the blessings section into view.
+- Mobile uses the same animation in a vertical layout.
 
-MUSIC
-The song starts after a guest clicks the phone invitation or the music-note icon. The icon toggles play/pause. Browsers do not permit reliable autoplay before a user gesture.
+Unchanged:
+- Existing burgundy, wine, ivory and antique-gold palette.
+- Existing layout, typography, text, family names and page order.
+- Phone invitation, music, scratch discount, venue, other animations and functionality.
 
-SCRATCH GIFT
-The scratch card reveals one randomly selected discount (10%, 15%, 20%, 25% or 30%) per page visit. No BH26 coupon/reference code is generated or displayed. Guests can capture the revealed offer and present it at Tu hi TU Mobile Accessories.
-
-STORE
-Tu hi TU Mobile Accessories
-Opposite Shiv General Store, Sindhunagar Main Road, Sindhunagar, Bhavnagar.
-Offer validity shown on the page: 2 January 2027 – 10 January 2027.
-
-DEPLOYMENT
-Upload all four files together to the same folder in GitHub Pages or Netlify. Do not rename the MP3 unless you also update its src in index.html.
+Replace the current website files with the files in this ZIP. Keep all four files in the same folder:
+index.html, styles.css, script.js, Kabile-Tareef-Tu.mp3

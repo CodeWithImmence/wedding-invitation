@@ -575,3 +575,533 @@ html { scroll-behavior: smooth; }
     margin-top: 9px !important;
   }
 }
+
+
+/* ==========================================================
+   MOBILE VIEWPORT REPAIR — additive only.
+   Preserve the existing burgundy/champagne design and phone.
+   ========================================================== */
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  scroll-padding-top: 18px;
+}
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+main, footer, section {
+  max-width: 100%;
+}
+.ambient {
+  width: 100%;
+  max-width: 100%;
+  pointer-events: none;
+}
+img, canvas, video, iframe {
+  max-width: 100%;
+}
+p, h1, h2, h3, h4, small, a, span {
+  overflow-wrap: break-word;
+}
+.section-motion {
+  max-width: 100%;
+}
+.intro-text,
+.scratch-intro,
+.section-heading,
+.day-heading,
+.family-line,
+.scratch-layout,
+.venue-panel,
+.closing-frame {
+  min-width: 0;
+  max-width: 100%;
+}
+.intro-text {
+  width: min(100%, 650px);
+  margin-left: auto;
+  margin-right: auto;
+}
+.family-line > div:not(.family-divider) {
+  min-width: 0;
+}
+.family-line small {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.event-grid,
+.event-card,
+.scratch-ticket-wrap,
+.scratch-store {
+  min-width: 0;
+  max-width: 100%;
+}
+.event-place,
+.event-description,
+.store-address,
+.store-note,
+.venue-panel p,
+.venue-note {
+  overflow-wrap: anywhere;
+}
+.venue-panel > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.text-link,
+.store-map {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Family blessings section — same wine background and antique-gold detailing. */
+.blessings-section {
+  text-align: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(34,8,17,.88), rgba(26,7,13,.94));
+  border-top: 1px solid rgba(215,183,125,.18);
+  border-bottom: 1px solid rgba(215,183,125,.18);
+}
+.blessings-heading {
+  max-width: 720px;
+  margin: 0 auto 38px;
+}
+.blessings-heading .section-title {
+  margin-bottom: 10px;
+}
+.blessings-ornament {
+  color: var(--gold);
+  letter-spacing: 5px;
+  margin: 12px 0;
+  animation: blessingOrnament 5s ease-in-out infinite;
+}
+@keyframes blessingOrnament {
+  0%,100% { opacity:.65; transform:translateY(0) }
+  50% { opacity:1; transform:translateY(-4px) }
+}
+.blessings-intro {
+  max-width: 620px;
+  margin: 0 auto;
+  color: #d7c2b1;
+  font: italic 18px/1.6 "Cormorant Garamond", serif;
+}
+.blessings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+  max-width: 1120px;
+  margin: 0 auto;
+  text-align: left;
+}
+.blessing-column {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.blessing-column li {
+  position: relative;
+  padding: 8px 8px 8px 19px;
+  border-bottom: 1px solid rgba(215,183,125,.12);
+  color: #e6d4c4;
+  font: italic 15px/1.45 "Cormorant Garamond", serif;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  transform: translateY(12px);
+}
+.blessing-column li:before {
+  content: "✦";
+  position: absolute;
+  left: 2px;
+  top: 11px;
+  color: var(--gold);
+  font-size: 8px;
+}
+.blessings-section.section-visible .blessing-column li {
+  animation: blessingNameReveal .65s both cubic-bezier(.2,.75,.25,1);
+  animation-delay: calc(var(--blessing-index, 0) * 75ms);
+}
+@keyframes blessingNameReveal {
+  from { opacity:0; transform:translateY(14px); filter:blur(2px) }
+  to { opacity:1; transform:translateY(0); filter:blur(0) }
+}
+.blessing-column:nth-child(1) li:nth-child(1) { --blessing-index:1 }
+.blessing-column:nth-child(1) li:nth-child(2) { --blessing-index:2 }
+.blessing-column:nth-child(1) li:nth-child(3) { --blessing-index:3 }
+.blessing-column:nth-child(1) li:nth-child(4) { --blessing-index:4 }
+.blessing-column:nth-child(1) li:nth-child(5) { --blessing-index:5 }
+.blessing-column:nth-child(1) li:nth-child(6) { --blessing-index:6 }
+.blessing-column:nth-child(1) li:nth-child(7) { --blessing-index:7 }
+.blessing-column:nth-child(1) li:nth-child(8) { --blessing-index:8 }
+.blessing-column:nth-child(2) li:nth-child(1) { --blessing-index:9 }
+.blessing-column:nth-child(2) li:nth-child(2) { --blessing-index:10 }
+.blessing-column:nth-child(2) li:nth-child(3) { --blessing-index:11 }
+.blessing-column:nth-child(2) li:nth-child(4) { --blessing-index:12 }
+.blessing-column:nth-child(2) li:nth-child(5) { --blessing-index:13 }
+.blessing-column:nth-child(2) li:nth-child(6) { --blessing-index:14 }
+.blessing-column:nth-child(2) li:nth-child(7) { --blessing-index:15 }
+.blessing-column:nth-child(2) li:nth-child(8) { --blessing-index:16 }
+.blessing-column:nth-child(3) li:nth-child(1) { --blessing-index:17 }
+.blessing-column:nth-child(3) li:nth-child(2) { --blessing-index:18 }
+.blessing-column:nth-child(3) li:nth-child(3) { --blessing-index:19 }
+.blessing-column:nth-child(3) li:nth-child(4) { --blessing-index:20 }
+.blessing-column:nth-child(3) li:nth-child(5) { --blessing-index:21 }
+.blessing-column:nth-child(3) li:nth-child(6) { --blessing-index:22 }
+.blessing-column:nth-child(3) li:nth-child(7) { --blessing-index:23 }
+.blessing-column:nth-child(3) li:nth-child(8) { --blessing-index:24 }
+
+@media (max-width: 850px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip !important;
+  }
+  .section {
+    width: 100%;
+    max-width: 100%;
+    padding-left: clamp(18px, 5vw, 30px) !important;
+    padding-right: clamp(18px, 5vw, 30px) !important;
+  }
+  .hero.hero-centered {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    overflow: hidden;
+  }
+  .hero-centered .phone-stage {
+    width: 100%;
+    max-width: 100%;
+  }
+  .hero-centered .phone {
+    width: min(275px, calc(100vw - 64px));
+    max-width: calc(100vw - 64px);
+  }
+  .intro-text,
+  .scratch-intro,
+  .blessings-intro {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 2px;
+    padding-right: 2px;
+    font-size: clamp(17px, 4.5vw, 19px);
+  }
+  .family-line {
+    width: 100%;
+    max-width: 100%;
+    align-items: center;
+  }
+  .family-line > div:not(.family-divider) {
+    width: 100%;
+    max-width: 420px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .family-line small {
+    width: 100%;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .countdown {
+    width: 100%;
+    max-width: 100%;
+    gap: clamp(5px, 2vw, 12px);
+  }
+  .countdown div {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+  .event-grid {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .event-card {
+    width: 100%;
+    padding-left: clamp(18px, 5vw, 28px);
+    padding-right: clamp(18px, 5vw, 28px);
+  }
+  .venue-panel {
+    width: 100%;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .closing-frame {
+    width: 100%;
+  }
+  .blessings-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+    width: 100%;
+    max-width: 560px;
+  }
+  .blessing-column li {
+    padding: 9px 8px 9px 22px;
+    font-size: 15px;
+    text-align: left;
+  }
+}
+@media (max-width: 520px) {
+  .topbar {
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+  .hero.hero-centered {
+    min-height: 100svh;
+    padding-top: 82px !important;
+    padding-bottom: 30px !important;
+  }
+  .hero-centered .phone {
+    width: min(265px, calc(100vw - 58px));
+    height: min(570px, calc(100svh - 125px));
+    min-height: 475px;
+  }
+  .section-title {
+    font-size: clamp(34px, 9vw, 39px);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+  .intro-text {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  .family-line {
+    gap: 18px;
+  }
+  .family-line > div:not(.family-divider) {
+    max-width: 100%;
+  }
+  .family-line small {
+    font-size: 14px;
+  }
+  .day-heading h3 {
+    font-size: clamp(21px, 6vw, 25px);
+    line-height: 1.25;
+  }
+  .event-card h4 {
+    font-size: clamp(25px, 7vw, 30px);
+    overflow-wrap: anywhere;
+  }
+  .event-place {
+    font-size: 9px;
+    letter-spacing: .7px;
+  }
+  .scratch-ticket {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .ticket-inner {
+    width: 100%;
+    min-width: 0;
+  }
+  .scratch-store {
+    padding: 28px 16px;
+  }
+  .store-validity {
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+  .venue-mark {
+    font-size: 36px;
+  }
+  .venue-panel h3 {
+    font-size: 25px;
+    overflow-wrap: anywhere;
+  }
+  .text-link, .store-map {
+    display: inline-block;
+    max-width: 100%;
+    line-height: 1.6;
+  }
+  .closing-frame {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .closing-family {
+    letter-spacing: 2px;
+    overflow-wrap: anywhere;
+  }
+  footer {
+    flex-wrap: wrap;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blessings-section.section-visible .blessing-column li {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .blessings-ornament {
+    animation: none !important;
+  }
+}
+
+
+/* Mobile reveal safety: animate inward/vertically, never outside the viewport.
+   This prevents the left/right entrance effects from creating a horizontal scroll bar. */
+@media (max-width: 850px) {
+  .section-motion {
+    overflow-x: clip;
+  }
+  .motion-left,
+  .motion-right {
+    transform: translateY(24px) !important;
+  }
+  .motion-left.section-visible,
+  .motion-right.section-visible {
+    transform: translateY(0) !important;
+  }
+  .family-line:not(.visible) > div:first-child,
+  .family-line:not(.visible) > div:last-child {
+    transform: translateY(16px) !important;
+  }
+  .family-line.visible > div:first-child,
+  .family-line.visible > div:last-child {
+    transform: translateY(0) !important;
+  }
+}
+
+
+/* ================================================================
+   BLESSINGS SECTION — DISTINCT CINEMATIC REVEAL
+   Animation-only update: preserve existing colours, typography,
+   spacing, layout, content and all other sections.
+   ================================================================ */
+.blessings-section {
+  isolation: isolate;
+}
+.blessings-section .blessings-heading > .eyebrow,
+.blessings-section .blessings-heading > .section-title,
+.blessings-section .blessings-heading > .blessings-ornament,
+.blessings-section .blessings-heading > .blessings-intro {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.blessings-section.blessings-in-view .blessings-heading > .eyebrow {
+  animation: blessingEyebrowIn .9s .08s both cubic-bezier(.2,.75,.25,1);
+}
+.blessings-section.blessings-in-view .blessings-heading > .section-title {
+  animation: blessingTitleIn 1.25s .22s both cubic-bezier(.16,1,.3,1);
+}
+.blessings-section.blessings-in-view .blessings-heading > .blessings-ornament {
+  animation: blessingOrnamentIn 1.2s .58s both ease-out,
+             blessingOrnament 4.5s 1.8s ease-in-out infinite;
+}
+.blessings-section.blessings-in-view .blessings-heading > .blessings-intro {
+  animation: blessingIntroIn 1s .72s both cubic-bezier(.2,.75,.25,1);
+}
+.blessings-section .blessings-heading .section-title {
+  position: relative;
+  display: inline-block;
+}
+.blessings-section .blessings-heading .section-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: min(210px, 65%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  opacity: .8;
+}
+.blessings-section.blessings-in-view .blessings-heading .section-title::after {
+  animation: blessingLineDraw 1.1s .62s both ease-out;
+}
+.blessings-section .blessing-column li {
+  opacity: 0;
+  transform: perspective(650px) translateY(24px) rotateX(-22deg);
+  transform-origin: 50% 100%;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(100deg, transparent 0%, rgba(215,183,125,0) 35%, rgba(215,183,125,0) 65%, transparent 100%);
+}
+.blessings-section .blessing-column li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -75%;
+  width: 42%;
+  background: linear-gradient(90deg, transparent, rgba(240,217,173,.13), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+.blessings-section.blessings-in-view .blessing-column li {
+  animation: blessingCardEntrance .95s both cubic-bezier(.16,1,.3,1);
+  animation-delay: calc(var(--blessing-index, 1) * 105ms + 650ms);
+}
+.blessings-section.blessings-in-view .blessing-column li::after {
+  animation: blessingGoldSweep 1.05s both ease-out;
+  animation-delay: calc(var(--blessing-index, 1) * 105ms + 1.05s);
+}
+.blessings-section.blessings-in-view .blessing-column li::before {
+  animation: blessingStarSparkle 1.2s both ease-out;
+  animation-delay: calc(var(--blessing-index, 1) * 105ms + 700ms);
+}
+@keyframes blessingEyebrowIn {
+  from { opacity: 0; transform: translateY(18px); letter-spacing: 7px; filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0); letter-spacing: 3px; filter: blur(0); }
+}
+@keyframes blessingTitleIn {
+  0%   { opacity: 0; transform: translateY(34px) scale(.94); filter: blur(8px); }
+  65%  { opacity: 1; transform: translateY(-3px) scale(1.015); filter: blur(0); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes blessingLineDraw {
+  to { transform: translateX(-50%) scaleX(1); }
+}
+@keyframes blessingOrnamentIn {
+  from { opacity: 0; transform: translateY(10px) scale(.55) rotate(-35deg); filter: blur(3px); }
+  to   { opacity: 1; transform: translateY(0) scale(1) rotate(0); filter: blur(0); }
+}
+@keyframes blessingIntroIn {
+  from { opacity: 0; transform: translateY(22px); filter: blur(3px); }
+  to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes blessingCardEntrance {
+  0%   { opacity: 0; transform: perspective(650px) translateY(24px) rotateX(-22deg); }
+  70%  { opacity: 1; transform: perspective(650px) translateY(-2px) rotateX(2deg); }
+  100% { opacity: 1; transform: perspective(650px) translateY(0) rotateX(0); }
+}
+@keyframes blessingGoldSweep {
+  0%   { left: -75%; opacity: 0; }
+  18%  { opacity: 1; }
+  100% { left: 135%; opacity: 0; }
+}
+@keyframes blessingStarSparkle {
+  0%   { opacity: .2; transform: scale(.45) rotate(-45deg); }
+  55%  { opacity: 1; transform: scale(1.65) rotate(20deg); text-shadow: 0 0 10px rgba(240,217,173,.8); }
+  100% { opacity: 1; transform: scale(1) rotate(0); text-shadow: none; }
+}
+@media (max-width: 850px) {
+  .blessings-section .blessings-heading > .section-title {
+    max-width: 100%;
+  }
+  .blessings-section.blessings-in-view .blessing-column li {
+    animation-duration: .82s;
+    animation-delay: calc(var(--blessing-index, 1) * 85ms + 450ms);
+  }
+  .blessings-section.blessings-in-view .blessing-column li::after {
+    animation-delay: calc(var(--blessing-index, 1) * 85ms + 850ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blessings-section .blessings-heading > *,
+  .blessings-section .blessing-column li {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+  .blessings-section .blessings-heading .section-title::after {
+    transform: translateX(-50%) scaleX(1);
+  }
+}

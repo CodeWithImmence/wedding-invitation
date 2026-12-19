@@ -249,3 +249,25 @@ if (phoneOpenInvitation) phoneOpenInvitation.addEventListener('click', event => 
   paintScratchLayer();
   window.addEventListener('resize', () => { if (!revealed) paintScratchLayer(); });
 })();
+
+
+// The family-blessings sequence deliberately replays when guests scroll
+// this section into view, so the reveal is noticeable on both desktop and mobile.
+const blessingsSection = document.getElementById('family-blessings');
+if (blessingsSection && 'IntersectionObserver' in window && !prefersReducedMotion) {
+  const blessingsMotionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // Restart CSS keyframes cleanly each time the section enters view.
+        blessingsSection.classList.remove('blessings-in-view');
+        void blessingsSection.offsetWidth;
+        blessingsSection.classList.add('blessings-in-view');
+      } else {
+        blessingsSection.classList.remove('blessings-in-view');
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+  blessingsMotionObserver.observe(blessingsSection);
+} else if (blessingsSection) {
+  blessingsSection.classList.add('blessings-in-view');
+}
